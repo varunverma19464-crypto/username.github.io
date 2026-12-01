@@ -1,435 +1,367 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
- <meta name="google-site-verification" content="c056GY4J6lXJ7lFR1KjlTrXIuRVJEDBvaHA5-ABMq9U" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiyan ❤️ Ahana | Miles Apart, Close at Heart</title>
+    <title>Kiyan ❤️ Aahana | Long Distance Love</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Dancing+Script:wght@700&family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #ff2a6d;
-            --secondary: #ff758f;
-            --gold: #fbbf24;
-            --cyan: #38bdf8;
-            --bg-1: #0b051d;
-            --bg-2: #240726;
+            --bg-color: #191438;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 255, 255, 0.25);
+            --text-main: #ffffff;
+            --text-muted: #d8d8ec;
+            --accent: #ff4b7d;
+            --secondary: #7b2cbf;
+        }
+
+        [data-theme="rose"] {
+            --bg-color: #4a0e1c;
+            --bg-gradient: linear-gradient(135deg, #4a0e1c, #801336, #c72c41);
+            --card-bg: rgba(255, 230, 235, 0.14);
+            --card-border: rgba(255, 182, 193, 0.35);
+            --text-main: #fff0f3;
+            --text-muted: #ffccd5;
+            --accent: #ff8fa3;
+            --secondary: #ff4d6d;
+        }
+
+        [data-theme="aurora"] {
+            --bg-color: #09203f;
+            --bg-gradient: linear-gradient(135deg, #09203f, #1d4350, #2c7744);
+            --card-bg: rgba(255, 255, 255, 0.12);
+            --card-border: rgba(100, 255, 218, 0.3);
+            --text-main: #e6f1ff;
+            --text-muted: #b8c4e0;
+            --accent: #64ffda;
+            --secondary: #00b4d8;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
         }
 
         body {
-            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
-            color: #fff0f5;
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background 2s ease;
-            line-height: 1.7;
+            line-height: 1.6;
         }
 
-        /* लगातार चलने वाला बैकग्राउंड एनिमेशन */
-        .sky-bg {
+        .emoji {
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            font-style: normal;
+            display: inline-block;
+        }
+
+        .bengali {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #particles {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
             overflow: hidden;
         }
 
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(70px);
-            opacity: 0.4;
-            animation: drift 14s infinite alternate ease-in-out;
-        }
-
-        .orb-1 { width: 280px; height: 280px; background: #ff2a6d; top: -40px; left: -40px; }
-        .orb-2 { width: 320px; height: 320px; background: #38bdf8; bottom: -60px; right: -60px; animation-delay: -5s; }
-
-        @keyframes drift {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(50px, 60px) scale(1.2); }
-        }
-
-        .float-heart {
+        .float-emoji {
             position: absolute;
             bottom: -40px;
-            font-size: 20px;
-            animation: rise 10s linear infinite;
-            opacity: 0;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            animation: riseUp 7s linear forwards;
         }
 
-        @keyframes rise {
+        @keyframes riseUp {
             0% { transform: translateY(0) scale(0.8); opacity: 0; }
-            25% { opacity: 0.85; }
-            75% { opacity: 0.85; }
-            100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-105vh) rotate(360deg) scale(1.2); opacity: 0; }
         }
 
-        /* हेडर */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(11, 5, 29, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 12px 16px;
-            border-bottom: 1px solid rgba(255, 117, 143, 0.3);
+        .top-bar {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 999;
+            background: rgba(15, 12, 41, 0.85);
+            border: 1px solid var(--card-border);
+            padding: 8px 14px;
+            border-radius: 30px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
 
-        .logo { font-size: 19px; font-weight: 900; color: white; }
-        .logo span { color: var(--primary); }
-
-        .theme-btn {
-            background: linear-gradient(90deg, #ff2a6d, #38bdf8);
-            color: white;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
+        .theme-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            cursor: pointer;
         }
 
-        .container {
+        .wrapper {
             position: relative;
-            z-index: 1;
-            max-width: 700px;
+            z-index: 2;
+            max-width: 900px;
             margin: 0 auto;
-            padding: 18px;
+            padding: 20px 16px;
         }
 
-        /* हीरो सेक्शन */
         .hero {
             text-align: center;
-            padding: 40px 10px 25px 10px;
+            padding: 75px 10px 40px;
         }
 
-        .ldr-badge {
+        .pill {
             display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid var(--cyan);
-            color: #bae6fd;
-            padding: 6px 18px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 15px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 7px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
         }
 
         .hero h1 {
-            font-size: 32px;
-            color: #ffffff;
-            text-shadow: 0 0 18px var(--primary);
-            margin-bottom: 10px;
+            font-size: 2.8rem;
+            margin-bottom: 12px;
         }
 
-        .hero h1 span { color: var(--secondary); }
-
-        /* दूरी मिटाने वाला विजुअल बॉक्स */
-        .distance-tracker {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 117, 143, 0.35);
-            border-radius: 20px;
-            padding: 20px;
-            margin: 20px 0;
-            text-align: center;
+        .beat {
+            display: inline-block;
+            animation: beat 1.2s infinite;
         }
 
-        .cities {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 18px;
-            font-weight: bold;
-            margin: 12px 0;
-        }
-
-        .line-connect {
-            flex: 1;
-            height: 2px;
-            background: repeating-linear-gradient(90deg, var(--primary) 0, var(--primary) 6px, transparent 6px, transparent 12px);
-            margin: 0 12px;
-            position: relative;
-        }
-
-        .moving-heart {
-            position: absolute;
-            top: -12px;
-            left: 0;
-            font-size: 18px;
-            animation: travelLove 3s infinite alternate ease-in-out;
-        }
-
-        @keyframes travelLove {
-            from { left: 0%; }
-            to { left: 88%; }
-        }
-
-        /* कार्ड्स */
-        .sec-title {
-            text-align: center;
-            font-size: 22px;
-            color: var(--secondary);
-            margin: 35px 0 16px 0;
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.28); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 117, 143, 0.3);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 20px;
-            padding: 22px 18px;
-            margin-bottom: 20px;
+            padding: 24px 18px;
+            margin: 22px 0;
         }
 
-        .card h3 { color: var(--gold); font-size: 19px; margin-bottom: 8px; }
-        .card p { font-size: 14px; color: #ffe5ec; }
+        .flight-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 22px 6px;
+        }
+
+        .pin {
+            text-align: center;
+            min-width: 85px;
+        }
+
+        .pin-icon {
+            font-size: 2.3rem;
+            display: block;
+            animation: bounce 1.6s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-7px); }
+        }
+
+        .track {
+            flex: 1;
+            height: 3px;
+            border-bottom: 3px dashed var(--accent);
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .plane {
+            position: absolute;
+            top: -18px;
+            left: 0;
+            font-size: 1.5rem;
+            animation: fly 3.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes fly {
+            0% { left: 0; }
+            100% { left: calc(100% - 38px); }
+        }
+
+        .sec-head {
+            text-align: center;
+            margin: 45px 0 22px;
+        }
+
+        .sec-head h2 {
+            font-size: 1.85rem;
+            margin-bottom: 6px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .flip-box {
+            height: 210px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-box.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+        }
 
         .btn {
-            background: linear-gradient(45deg, #ff2a6d, #ff758f);
-            color: white;
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            color: #fff;
             border: none;
-            padding: 12px 24px;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: bold;
+            padding: 13px 26px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
             margin-top: 12px;
-            box-shadow: 0 5px 15px rgba(255, 42, 109, 0.4);
+            font-family: inherit;
+            display: inline-block;
         }
 
-        .btn:active { transform: scale(0.93); }
-
-        /* Open When बक्से */
-        .open-when-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
+        .meter {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
         }
 
-        .ow-btn {
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid var(--cyan);
-            color: #e0f2fe;
-            padding: 12px 8px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .ow-message {
-            display: none;
-            margin-top: 15px;
-            padding: 15px;
-            background: rgba(255, 42, 109, 0.18);
-            border-left: 4px solid var(--primary);
-            border-radius: 10px;
-            font-size: 14px;
-            text-align: left;
-        }
-
-        /* प्रपोजल बटन */
-        .btn-area {
+        .meter-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
             display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-top: 15px;
-            height: 55px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: width 1.5s ease;
         }
 
-        #noBtn { background: #475569; box-shadow: none; }
+        .check-row {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .check-row.done {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.16);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.82);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #1c173d;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 26px 20px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            font-size: 1.8rem;
+            color: #fff;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
 
         footer {
             text-align: center;
-            padding: 30px 10px;
-            margin-top: 25px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 13px;
-            color: #ffb3c6;
+            padding: 30px 15px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
-    </style>
-</head>
-<body>
-
-    <div class="sky-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <span class="float-heart" style="left: 10%; animation-duration: 8s;">❤️</span>
-        <span class="float-heart" style="left: 30%; animation-duration: 11s; animation-delay: 1s;">💌</span>
-        <span class="float-heart" style="left: 55%; animation-duration: 9s; animation-delay: 2s;">Ahana</span>
-        <span class="float-heart" style="left: 75%; animation-duration: 12s;">✨</span>
-        <span class="float-heart" style="left: 90%; animation-duration: 7s; animation-delay: 1.5s;">💖</span>
-    </div>
-
-    <header>
-        <div class="logo">Kiyan <span>❤️</span> Ahana</div>
-        <button class="theme-btn" onclick="changeBg()">✨ थीम बदलें</button>
-    </header>
-
-        <section class="hero">
-            <div class="ldr-badge">🌍 Miles Apart, But Always Connected by Heart</div>
-            <h1>For My Online Queen, <span>Ahana</span> ❤️</h1>
-            <p>भले ही हमारे बीच मीलों की दूरी हो, लेकिन <b>Kiyan</b> के दिल के सबसे करीब सिर्फ <b>Ahana</b> है।</p>
-        </section>
-
-        <div class="distance-tracker">
-            <p style="font-size: 13px; color: #bae6fd;">दूरी सिर्फ नक्शे पर है, दिल तो एक ही हैं...</p>
-            <div class="cities">
-                <span style="color: #38bdf8;">📍 Kiyan</span>
-                <div class="line-connect">
-                    <span class="moving-heart">💌</span>
-                </div>
-                <span style="color: #ff758f;">📍 Ahana</span>
-            </div>
-            <p style="font-size: 12px; color: #ffd6e0;">No Distance Can Ever Separate Two True Souls ✨</p>
-        </div>
-
-        <h2 class="sec-title">📱 हमारी ऑनलाइन लव स्टोरी</h2>
-        <div class="card">
-            <h3>1. एक स्क्रीन से शुरू हुआ प्यार ✨</h3>
-            <p>हमारी मुलाकात भले ही ऑनलाइन हुई हो, लेकिन तुम्हारी हर एक मैसेज की नोटिफिकेशन आज भी <b>Kiyan</b> के चेहरे पर सबसे बड़ी मुस्कान ले आती है।</p>
-        </div>
-
-        <div class="card">
-            <h3>2. देर रात की बातें और कॉल्स 🌙</h3>
-            <p>वो घंटों तक चैट करना, तुम्हारी आवाज़ सुनना, और स्क्रीन पर तुम्हें मुस्कुराते हुए देखना—यही मेरी ज़िंदगी के सबसे कीमती पल हैं।</p>
-        </div>
-
-        <div class="card">
-            <h3>3. एक दिन जरूर मिलेंगे 🤝</h3>
-            <p>अभी हम फोन की स्क्रीन के आर-पार हैं, पर वह दिन दूर नहीं जब <b>Kiyan</b> और <b>Ahana</b> आमने-सामने होंगे और यह दूरी हमेशा के लिए खत्म हो जाएगी।</p>
-        </div>
-
-        <h2 class="sec-title">💌 Open When... (जब तुम्हें मेरी याद आए)</h2>
-        <div class="card" style="text-align: center;">
-            <!-- =========================================
-             नया सेक्शन 5: हमारी बकेट लिस्ट (मिलने के बाद के सपने)
-        ========================================= -->
-        <h2 class="sec-title">✨ जब हम पहली बार मिलेंगे (Our Bucket List)</h2>
-        <div class="card">
-            <h3>Kiyan & Ahana के सपने जो हम मिलकर पूरा करेंगे:</h3>
-            <div style="text-align: left; margin-top: 12px; line-height: 2;">
-                <p>✅ <b>1. पहला असली Hug:</b> बिना किसी फोन की स्क्रीन के, आमने-सामने गले लगना।</p>
-                <p>✅ <b>2. हाथ पकड़कर चलना:</b> एक लंबी शाम, सिर्फ <b>Kiyan</b> और <b>Ahana</b> साथ में।</p>
-                <p>✅ <b>3. ढेर सारी तस्वीरें:</b> अपनी पहली मुलाकात की सबसे प्यारी सेल्फी लेना।</p>
-                <p>✅ <b>4. फेवरेट खाना:</b> साथ बैठकर तुम्हारी पसंदीदा आइसक्रीम और कॉफी पीना।</p>
-                <p>✅ <b>5. आँखों में देखना:</b> घंटों तक बिना कुछ कहे बस एक-दूसरे को देखते रहना।</p>
-            </div>
-        </div>
-
-        <!-- =========================================
-             नया सेक्शन 6: सीक्रेट लव कूपन (Ahana के लिए गिफ्ट)
-        ========================================= -->
-        <h2 class="sec-title">🎟️ Ahana के लिए खास Love Coupons</h2>
-        <div class="card" style="text-align: center;">
-            <h3>कोई भी 1 कूपन चुनें (Kiyan इसे जरूर पूरा करेगा):</h3>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
-                <button class="ow-btn" onclick="claimCoupon('1 घंटे की स्पेशल Video Call 📹')">📹 1 Hour Video Call</button>
-                <button class="ow-btn" onclick="claimCoupon('तुम्हारी पसंद का गाना गाकर सुनाना 🎤')">🎤 Special Song</button>
-                <button class="ow-btn" onclick="claimCoupon('रात भर जागकर सिर्फ तुमसे बातें करना 🌙')">🌙 Late Night Talk</button>
-                <button class="ow-btn" onclick="claimCoupon('मिलने पर सबसे बड़ा सरप्राइज गिफ्ट 🎁')">🎁 Surprise Gift</button>
-            </div>
-            <p id="couponResult" style="margin-top: 15px; color: #fbbf24; font-weight: bold; font-size: 14px;"></p>
-        </div>
-
-        <!-- =========================================
-             नया सेक्शन 7: दिल की धड़कन (Heartbeat Sync)
-        ========================================= -->
-        <h2 class="sec-title">💓 Feel Kiyan's Heartbeat</h2>
-        <div class="card" style="text-align: center;">
-            <h3>दूरी कितनी भी हो, धड़कन एक ही है...</h3>
-            <p>नीचे दिए गए दिल को दबाकर रखें और <b>Kiyan</b> के प्यार को महसूस करें:</p>
-            <div onclick="pulseLove()" style="font-size: 65px; cursor: pointer; margin: 15px 0; animation: pulseHeart 1.2s infinite;">❤️</div>
-            <p id="beatMsg" style="color: #38bdf8; font-weight: bold; font-size: 15px;">दिल पर टैप करो Ahana ✨</p>
-        </div>
-
-        <style>
-            @keyframes pulseHeart {
-                0%, 100% { transform: scale(1); }
-                50% { transform: scale(1.25); }
-            }
-        </style>
-
-        <script>
-            function claimCoupon(giftName) {
-                document.getElementById("couponResult").innerText = "🎉 कूपन पक्का हो गया! इसका स्क्रीनशॉट लेकर Kiyan को भेजो: " + giftName;
-            }
-
-            function pulseLove() {
-                document.getElementById("beatMsg").innerText = "💓 धक-धक... Kiyan का दिल हर पल सिर्फ Ahana के लिए धड़कता है! ❤️";
-            }
-        </script>
-        <!-- =========================================
-             नया सेक्शन 8: रात का आसमान और विश मांगो (Make a Wish)
-        ========================================= -->
-        <h2 class="sec-title">🌠 एक ही आसमान के नीचे (Under The Same Sky)</h2>
-        <div class="card" style="text-align: center;">
-            <h3>टूटते तारे से एक विश मांगो Ahana ✨</h3>
-            <p>हम अलग-अलग शहरों में जरूर हैं, पर रात को चाँद और तारे एक ही देखते हैं। नीचे बटन दबाकर हमारे लिए एक विश मांगो:</p>
-            <button class="btn" onclick="makeWish()">🌠 टूटते तारे पर विश मांगें</button>
-            <p id="wishText" style="margin-top: 15px; color: #fbbf24; font-weight: bold; font-size: 14px;"></p>
-        </div>
-
-        <!-- =========================================
-             नया सेक्शन 9: Kiyan की दिल छू लेने वाली शायरी
-        ========================================= -->
-        <h2 class="sec-title">📜 दूरियों पर खास शायरी (For Ahana)</h2>
-        <div class="card">
-            <div style="background: rgba(255,42,109,0.15); padding: 15px; border-radius: 12px; border-left: 4px solid #ff2a6d; margin-bottom: 12px; font-style: italic;">
-                <p>"फासले होने से मोहब्बत कम नहीं होती,<br>तुम दूर होकर भी <b>Kiyan</b> की हर साँस में बसती हो <b>Ahana</b>।" ❤️</p>
-            </div>
-            <div style="background: rgba(56,189,248,0.15); padding: 15px; border-radius: 12px; border-left: 4px solid #38bdf8; font-style: italic;">
-                <p>"स्क्रीन पर तेरी एक झलक देख लूँ तो दिन बन जाता है,<br>तेरे बिना तो यह पूरा शहर भी सूना नजर आता है।" 🌙</p>
-            </div>
-        </div>
-
-        <!-- =========================================
-             नया सेक्शन 10: प्यार का सीक्रेट लॉक (Secret Love Lock)
-        ========================================= -->
-        <h2 class="sec-title">🔒 Kiyan & Ahana Love Vault</h2>
-        <div class="card" style="text-align: center;">
-            <h3>यह तिजोरी सिर्फ Ahana के नाम से खुलेगी 💖</h3>
-            <p>नीचे बॉक्स में <b>Ahana</b> लिखें और देखें अंदर क्या छिपा है:</p>
-            <input type="text" id="secretPass" placeholder="यहाँ Ahana लिखें..." style="width: 80%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #ff758f; background: #0f051d; color: white; text-align: center;">
-            <br>
-            <button class="btn" onclick="unlockHeart()">ताला खोलें 🔓</button>
-            <p id="vaultMessage" style="margin-top: 15px; color: #4ade80; font-weight: bold; font-size: 15px;"></p>
-        </div>
-
-        <script>
-            function makeWish() {
-                const wishes = [
-                    "🌠 विश पूरी हुई: Kiyan और Ahana की यह जोड़ी हमेशा सलामत रहे और हम जल्द मिलें! ❤️",
-                    "✨ सितारों ने सुन लिया: Ahana के चेहरे की यह प्यारी मुस्कान कभी कम न हो! 💖",
-                    "🌙 चाँद का पैगाम: दूरियां जल्द खत्म होंगी और Kiyan हमेशा तुम्हारे साथ रहेगा! 🌹"
-                ];
-                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
-                document.getElementById("wishText").innerText = randomWish;
-            }
-
-            function unlockHeart() {
-                const pass = document.getElementById("secretPass").value.trim().toLowerCase();
-                const msg = document.getElementById("vaultMessage");
-                if (pass === "ahana") {
-                    msg.style.color = "#4ade80";
-                    msg.innerText = "💖 ताला खुल गया! Kiyan के दिल की तिजोरी में सिर्फ और सिर्फ Ahana का ही राज है! I Love You Forever! 🥰";
-                } else {
-                    msg.style.color = "#f87171";
-                    msg.innerText = "❌ गलत नाम! यह दिल सिर्फ 'Ahana' के नाम से खुलता है!";
-                }
-            }
-                  </script>
+         </style>
