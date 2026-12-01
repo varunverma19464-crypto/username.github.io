@@ -1,367 +1,594 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiyan ❤️ Aahana | Long Distance Love</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Dancing+Script:wght@700&family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #191438;
-            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            --card-bg: rgba(255, 255, 255, 0.1);
-            --card-border: rgba(255, 255, 255, 0.25);
-            --text-main: #ffffff;
-            --text-muted: #d8d8ec;
-            --accent: #ff4b7d;
-            --secondary: #7b2cbf;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiyan & Aahana | Our Long Distance Love Story</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-        [data-theme="rose"] {
-            --bg-color: #4a0e1c;
-            --bg-gradient: linear-gradient(135deg, #4a0e1c, #801336, #c72c41);
-            --card-bg: rgba(255, 230, 235, 0.14);
-            --card-border: rgba(255, 182, 193, 0.35);
-            --text-main: #fff0f3;
-            --text-muted: #ffccd5;
-            --accent: #ff8fa3;
-            --secondary: #ff4d6d;
-        }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(-45deg, #ff416c, #ff4b2b, #ff758c, #ff7eb3, #8e2de2, #4a00e0);
+    background-size: 400% 400%;
+    animation: colorShift 14s ease infinite;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 16px;
+    line-height: 1.75;
+  }
 
-        [data-theme="aurora"] {
-            --bg-color: #09203f;
-            --bg-gradient: linear-gradient(135deg, #09203f, #1d4350, #2c7744);
-            --card-bg: rgba(255, 255, 255, 0.12);
-            --card-border: rgba(100, 255, 218, 0.3);
-            --text-main: #e6f1ff;
-            --text-muted: #b8c4e0;
-            --accent: #64ffda;
-            --secondary: #00b4d8;
-        }
+  @keyframes colorShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  .ios-emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    display: inline-block;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+  }
 
-        body {
-            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
-            background-color: var(--bg-color);
-            background-image: var(--bg-gradient);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
+  /* Continuous Floating Background Particles */
+  .bg-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
 
-        .emoji {
-            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-            font-style: normal;
-            display: inline-block;
-        }
+  .particle {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatForever 9s linear infinite;
+    opacity: 0.85;
+  }
 
-        .bengali {
-            font-family: 'Hind Siliguri', sans-serif;
-        }
+  .particle:nth-child(1) { left: 8%; animation-duration: 7s; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 22%; animation-duration: 10s; animation-delay: 1.5s; }
+  .particle:nth-child(3) { left: 38%; animation-duration: 8s; animation-delay: 3s; }
+  .particle:nth-child(4) { left: 54%; animation-duration: 11s; animation-delay: 0.8s; }
+  .particle:nth-child(5) { left: 70%; animation-duration: 7.5s; animation-delay: 2.2s; }
+  .particle:nth-child(6) { left: 86%; animation-duration: 9.5s; animation-delay: 4s; }
 
-        .script {
-            font-family: 'Dancing Script', cursive;
-        }
+  @keyframes floatForever {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    20% { opacity: 0.9; }
+    80% { opacity: 0.9; }
+    100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
 
-        #particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+  }
 
-        .float-emoji {
-            position: absolute;
-            bottom: -40px;
-            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-            animation: riseUp 7s linear forwards;
-        }
+  /* Theme Switcher */
+  .theme-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
 
-        @keyframes riseUp {
-            0% { transform: translateY(0) scale(0.8); opacity: 0; }
-            20% { opacity: 0.9; }
-            80% { opacity: 0.9; }
-            100% { transform: translateY(-105vh) rotate(360deg) scale(1.2); opacity: 0; }
-        }
+  .t-btn {
+    border: 2px solid #fff;
+    padding: 8px 16px;
+    border-radius: 25px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
 
-        .top-bar {
-            position: fixed;
-            top: 12px;
-            right: 12px;
-            z-index: 999;
-            background: rgba(15, 12, 41, 0.85);
-            border: 1px solid var(--card-border);
-            padding: 8px 14px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+  /* Glass Cards */
+  .card {
+    background: rgba(15, 8, 28, 0.58);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    padding: 26px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    animation: gentleFloat 4.5s ease-in-out infinite alternate;
+  }
 
-        .theme-dot {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-            cursor: pointer;
-        }
+  @keyframes gentleFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-5px); }
+  }
 
-        .wrapper {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px 16px;
-        }
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 36px 20px;
+    border: 2px solid #ffd700;
+  }
 
-        .hero {
-            text-align: center;
-            padding: 75px 10px 40px;
-        }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff0844, #ff6a88);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
 
-        .pill {
-            display: inline-block;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 7px 16px;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-        }
+  .hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
 
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 12px;
-        }
+  .heart-beat {
+    display: inline-block;
+    animation: beat 1s infinite;
+  }
 
-        .beat {
-            display: inline-block;
-            animation: beat 1.2s infinite;
-        }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    60% { transform: scale(1.1); }
+  }
 
-        @keyframes beat {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.28); }
-            50% { transform: scale(1); }
-            75% { transform: scale(1.2); }
-        }
+  .hero-lead {
+    font-size: 1.08rem;
+    color: #f8f0ff;
+    margin-bottom: 12px;
+  }
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 24px 18px;
-            margin: 22px 0;
-        }
+  .bn-highlight {
+    color: #ffe066;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 8px;
+    display: block;
+  }
 
-        .flight-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin: 22px 6px;
-        }
+  /* Section Headings */
+  .sec-title {
+    font-size: 1.55rem;
+    color: #ffd700;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    padding-bottom: 8px;
+  }
 
-        .pin {
-            text-align: center;
-            min-width: 85px;
-        }
+  .sub-title {
+    font-size: 1.2rem;
+    color: #ff9ebb;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
 
-        .pin-icon {
-            font-size: 2.3rem;
-            display: block;
-            animation: bounce 1.6s infinite alternate;
-        }
+  p {
+    margin-bottom: 12px;
+    font-size: 1.02rem;
+    color: #f5f5fa;
+  }
 
-        @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-7px); }
-        }
+  /* Flight Animation */
+  .flight-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 6px;
+    text-align: center;
+  }
 
-        .track {
-            flex: 1;
-            height: 3px;
-            border-bottom: 3px dashed var(--accent);
-            margin: 0 10px;
-            position: relative;
-        }
+  .city-node {
+    min-width: 90px;
+  }
 
-        .plane {
-            position: absolute;
-            top: -18px;
-            left: 0;
-            font-size: 1.5rem;
-            animation: fly 3.5s ease-in-out infinite alternate;
-        }
+  .dashed-sky {
+    flex: 1;
+    border-bottom: 3px dashed #ffd700;
+    margin: 0 12px;
+    position: relative;
+    height: 10px;
+  }
 
-        @keyframes fly {
-            0% { left: 0; }
-            100% { left: calc(100% - 38px); }
-        }
+  .flying-jet {
+    position: absolute;
+    top: -16px;
+    left: 0;
+    font-size: 1.6rem;
+    animation: flyPath 3.5s ease-in-out infinite alternate;
+  }
 
-        .sec-head {
-            text-align: center;
-            margin: 45px 0 22px;
-        }
+  @keyframes flyPath {
+    0% { left: 0%; }
+    100% { left: 82%; }
+  }
 
-        .sec-head h2 {
-            font-size: 1.85rem;
-            margin-bottom: 6px;
-        }
+  /* Quote Box */
+  .shayari-box {
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 4px solid #ffd700;
+    padding: 16px 18px;
+    border-radius: 12px;
+    margin: 16px 0;
+    font-style: italic;
+  }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-        }
+  /* 3D Flip Cards */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
 
-        .flip-box {
-            height: 210px;
-            perspective: 1000px;
-            cursor: pointer;
-        }
+  .flip-card {
+    height: 220px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
 
-        .flip-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+  }
 
-        .flip-box.flipped .flip-inner {
-            transform: rotateY(180deg);
-        }
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
 
-        .flip-front, .flip-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: 18px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-        }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+  }
 
-        .flip-back {
-            transform: rotateY(180deg);
-            background: linear-gradient(135deg, var(--secondary), var(--accent));
-        }
+  .flip-front {
+    background: linear-gradient(135deg, rgba(255, 65, 108, 0.55), rgba(142, 45, 226, 0.55));
+  }
 
-        .btn {
-            background: linear-gradient(45deg, var(--accent), var(--secondary));
-            color: #fff;
-            border: none;
-            padding: 13px 26px;
-            border-radius: 30px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 12px;
-            font-family: inherit;
-            display: inline-block;
-        }
+  .flip-back {
+    background: linear-gradient(135deg, #ff512f, #f09819);
+    color: #14051a;
+    font-weight: 600;
+    transform: rotateY(180deg);
+  }
 
-        .meter {
-            width: 100%;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            overflow: hidden;
-            margin: 15px 0;
-        }
+  .flip-back p {
+    color: #14051a;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
 
-        .meter-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--secondary), var(--accent));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.85rem;
-            transition: width 1.5s ease;
-        }
+  /* Expandable Letters */
+  details {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid #ffd700;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
 
-        .check-row {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
+  summary {
+    font-weight: 700;
+    font-size: 1.08rem;
+    color: #ffe066;
+    list-style: none;
+  }
 
-        .check-row.done {
-            border-color: #2ecc71;
-            background: rgba(46, 204, 113, 0.16);
-        }
+  details div {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
 
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.82);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-        }
+  /* Interactive Buttons */
+  .action-btn {
+    background: linear-gradient(90deg, #ff0844, #ff6a88, #ff0844);
+    background-size: 200% auto;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 13px 26px;
+    border-radius: 35px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 6px 18px rgba(255, 8, 68, 0.55);
+    animation: btnGlow 3s linear infinite;
+  }
 
-        .modal.show {
-            display: flex;
-        }
+  @keyframes btnGlow {
+    to { background-position: 200% center; }
+  }
 
-        .modal-card {
-            background: #1c173d;
-            border: 2px solid var(--accent);
-            border-radius: 20px;
-            padding: 26px 20px;
-            max-width: 420px;
-            width: 100%;
-            text-align: center;
-            position: relative;
-        }
+  .action-btn:active {
+    transform: scale(0.95);
+  }
 
-        .close-btn {
-            position: absolute;
-            top: 8px;
-            right: 14px;
-            font-size: 1.8rem;
-            color: #fff;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
+  /* Love Meter */
+  .meter-box {
+    width: 100%;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 25px;
+    border: 2px solid #ffd700;
+    overflow: hidden;
+    margin: 15px 0;
+  }
 
-        footer {
-            text-align: center;
-            padding: 30px 15px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-         </style>
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0844, #ffd700, #00f2fe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #111;
+    transition: width 1.6s ease;
+  }
+
+  /* Promise Checklist */
+  .promise-row {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .promise-row.done {
+    background: rgba(46, 204, 113, 0.3);
+    border-color: #2ecc71;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 25px 10px;
+    font-weight: 700;
+    color: #ffe066;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background Floating Animation -->
+  <div class="bg-particles">
+    <div class="particle ios-emoji">❤️</div>
+    <div class="particle ios-emoji">✨</div>
+    <div class="particle ios-emoji">🦋</div>
+    <div class="particle ios-emoji">🌹</div>
+    <div class="particle ios-emoji">💖</div>
+    <div class="particle ios-emoji">💌</div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- Colorful Theme Switcher -->
+    <div class="theme-bar">
+      <button type="button" class="t-btn" style="background: linear-gradient(45deg, #ff416c, #8e2de2);" onclick="setTheme('party')">Vibrant Love</button>
+      <button type="button" class="t-btn" style="background: linear-gradient(45deg, #f83600, #f9d423);" onclick="setTheme('sunset')">Golden Sunset</button>
+      <button type="button" class="t-btn" style="background: linear-gradient(45deg, #00c6ff, #0072ff);" onclick="setTheme('ocean')">Midnight Ocean</button>
+    </div>
+
+    <div class="card hero">
+      <div class="badge">MILES APART • TOGETHER AT HEART</div>
+      <h1>Kiyan <span class="heart-beat ios-emoji">❤️</span> Aahana</h1>
+      <p class="hero-lead">Distance is just a test to see how far love can travel. No matter how many kilometers stand between us, every beat of my heart whispers only your name, Aahana.</p>
+      <span class="bn-highlight">"দূরত্ব আমাদের শরীরকে আলাদা রাখতে পারে, কিন্তু আমার মনটা প্রতিটা মুহূর্তে শুধু তোমার কাছেই থাকে।"</span>
+      <button type="button" class="action-btn" onclick="playMelody()">Play Romantic Melody <span class="ios-emoji">🎵</span></button>
+    </div>
+
+    <div class="card">
+        <!-- ========================================================
+     SIDHA FILE KE BILKUL NEECHE (</html> KE BAAD) PASTE KAREIN
+     ======================================================== -->
+
+<div class="wrapper" style="margin-top: -10px;">
+
+  <!-- SECTION 8: 10 DEEP REASONS WHY KIYAN LOVES AAHANA -->
+  <div class="card">
+    <h2 class="sec-title">Deep Reasons Why I Love You, Aahana</h2>
+    <p>People often ask how I manage a long-distance relationship so happily. The answer is simple—when someone is as special as you, waiting becomes easy. Here is why my heart chooses you every single day:</p>
+
+    <div class="sub-title">1. Your Pure & Caring Soul</div>
+    <p>You always notice when my mood is off, even over a simple text message. The way you care for me from miles away makes me feel like the luckiest guy alive.</p>
+    <span class="bn-highlight">"তোমার এই নিঃস্বার্থ ভালোবাসা আর যত্ন আমাকে প্রতিবার নতুন করে তোমার প্রেমে ফেলে।"</span>
+
+    <div class="sub-title">2. How You Make Distance Feel Invisible</div>
+    <p>Even though we live in different places, talking to you feels like you are sitting right across the table from me. You turn miles into mere numbers.</p>
+    <span class="bn-highlight">"তুমি পাশে না থাকলেও তোমার উপস্থিতি আমি আমার প্রতিটি নিঃশ্বাসে অনুভব করি।"</span>
+
+    <div class="sub-title">3. Your Adorable Anger & Cuteness</div>
+    <p>Even when you get mad at me over small things, you look so cute that I can't stop smiling. Making you laugh again is my favorite job in the world.</p>
+    <span class="bn-highlight">"তোমার মিষ্টি অভিমান আর তারপরের সেই সুন্দর হাসিটা আমার সবচেয়ে প্রিয়।"</span>
+
+    <div class="sub-title">4. Our Late-Night Deep Conversations</div>
+    <p>When the whole world goes to sleep, our real conversations begin. Sharing our secrets, fears, and crazy dreams at 2 AM is something I treasure deeply.</p>
+    <span class="bn-highlight">"গভীর রাতে তোমার সাথে কাটানো ওই নিস্তব্ধ মুহূর্তগুলো আমার জীবনের সেরা সম্পদ।"</span>
+
+    <div class="sub-title">5. Your Strength & Loyalty</div>
+    <p>Long distance tests patience every single day, yet you hold onto us with so much grace and loyalty. Thank you for never giving up on Kiyan.</p>
+    <span class="bn-highlight">"আমাদের এই সম্পর্কের প্রতি তোমার বিশ্বাস আর ধৈর্য আমাকে আরও শক্তিশালী করে তোলে।"</span>
+  </div>
+
+  <!-- SECTION 9: ROMANTIC SHAYARI & BENGALI POETRY WALL -->
+  <div class="card">
+    <h2 class="sec-title">Poetry Written in Kiyan's Heart For You</h2>
+
+    <div class="shayari-box">
+      <p>"Miles may separate our hands today, Aahana, but nothing in this universe can ever separate our souls. You are the poetry I never knew how to write."</p>
+      <span class="bn-highlight">"হাজার মাইল দূরে থেকেও তুমি আমার মনের সবচেয়ে কাছের মানুষ। তোমাকে ছাড়া আমার পৃথিবীটা বড্ড অসম্পূর্ণ, আহানা।"</span>
+    </div>
+
+    <div class="shayari-box">
+      <p>"Every notification on my phone makes my heart skip a beat, hoping it's a message from my favorite girl."</p>
+      <span class="bn-highlight">"ফোনের স্ক্রিনে তোমার নামটা ভেসে উঠলেই আমার সারাদিনের সব ক্লান্তি নিমেষেই হারিয়ে যায়।"</span>
+    </div>
+
+    <div class="shayari-box">
+      <p>"I don't need the whole world to love me; I just want Aahana to hold my hand and walk beside me forever."</p>
+      <span class="bn-highlight">"আমার পুরো পৃথিবীর দরকার নেই, শুধু সারাজীবন তোমার হাতটা ধরে পাশে থাকতে চাই।"</span>
+    </div>
+  </div>
+
+  <!-- SECTION 10: VIRTUAL DATE NIGHT SELECTOR -->
+  <div class="card">
+    <h2 class="sec-title">Pick Our Next Long-Distance Virtual Date!</h2>
+    <p>Until we meet in person, tap any date idea below to lock it in and send your choice to Kiyan:</p>
+
+    <div class="promise-row" onclick="this.classList.toggle('done'); document.getElementById('dateChoiceResult').innerText = 'Locked In: Midnight Movie & Video Call Date! Screenshot bhejo Kiyan ko! 📸❤️';">
+      <span class="ios-emoji" style="font-size:1.6rem;">🎬</span>
+      <div>
+        <strong>Option A: Midnight Movie & Video Call Date</strong>
+        <p style="margin:4px 0 0;">We play the exact same movie at the same second and stay on call reacting together.</p>
+        <span class="bn-highlight">"একসাথে সিনেমা দেখা আর ভিডিও কলে তোমার মুখের হাসি দেখা।"</span>
+      </div>
+    </div>
+
+    <div class="promise-row" onclick="this.classList.toggle('done'); document.getElementById('dateChoiceResult').innerText = 'Locked In: Shared Playlist & Stargazing Call! Screenshot bhejo Kiyan ko! 📸❤️';">
+      <span class="ios-emoji" style="font-size:1.6rem;">🎧</span>
+      <div>
+        <strong>Option B: Shared Playlist & Stargazing Call</strong>
+        <p style="margin:4px 0 0;">Listening to our favorite romantic Bengali & Hindi songs while looking at the night sky.</p>
+        <span class="bn-highlight">"একই গান শুনতে শুনতে আকাশের তারা গোনা আর মনের কথা বলা।"</span>
+      </div>
+    </div>
+
+    <div class="promise-row" onclick="this.classList.toggle('done'); document.getElementById('dateChoiceResult').innerText = 'Locked In: Virtual Dinner & Dessert Date! Screenshot bhejo Kiyan ko! 📸❤️';">
+      <span class="ios-emoji" style="font-size:1.6rem;">🍕</span>
+      <div>
+        <strong>Option C: Order Favorite Food & Eat Together on Call</strong>
+        <p style="margin:4px 0 0;">We order each other's favorite dishes and have dinner together over video call.</p>
+        <span class="bn-highlight">"ভিডিও কলে বসে একসাথে ডিনার ডেট — যেন আমরা সামনাসামনি বসে আছি।"</span>
+      </div>
+    </div>
+
+    <p id="dateChoiceResult" class="bn-highlight" style="text-align:center; margin-top:12px;"></p>
+  </div>
+
+  <!-- SECTION 11: FUN MINI LOVE QUIZ FOR AAHANA -->
+  <div class="card" style="text-align:center;">
+    <h2 class="sec-title" style="border:none;">Quick Love Quiz For Aahana!</h2>
+    <p><strong>Question:</strong> Who loves the other person more in this relationship?</p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:12px;">
+      <button type="button" class="action-btn" onclick="document.getElementById('quizFeedback').innerText = '100% Correct! Kiyan loves Aahana more than all the stars in the sky! ⭐ (কিয়ান আহানাকে সবচেয়ে বেশি ভালোবাসে!)';">Kiyan Loves Aahana More</button>
+      <button type="button" class="action-btn" onclick="document.getElementById('quizFeedback').innerText = 'Nice try Aahana, par Kiyan ka pyaar sabse zyada hai! 🏆❤️ (তবুও কিয়ানের ভালোবাসাই জিতবে!)';">Aahana Loves Kiyan More</button>
+    </div>
+    <p id="quizFeedback" class="bn-highlight" style="margin-top:15px;"></p>
+  </div>
+
+  <!-- SECTION 12: EMERGENCY MISS-YOU SOS BOX -->
+  <div class="card" style="text-align:center; border:2px solid #ffd700;">
+    <h2 class="sec-title" style="border:none;">Emergency "I Miss You" Button</h2>
+    <p>Whenever the distance hurts too much and you need Kiyan immediately, press this button:</p>
+    <button type="button" class="action-btn" onclick="document.getElementById('sosBox').style.display='block';">PRESS FOR EMERGENCY LOVE <span class="ios-emoji">🚨</span></button>
+    <div id="sosBox" style="display:none; margin-top:18px; padding:16px; background:rgba(255,8,68,0.25); border-radius:16px; border:1px solid #ffd700;">
+      <p style="font-size:1.1rem; font-weight:700;">SOS ALERT RECEIVED BY KIYAN'S HEART!</p>
+      <p>Close your eyes for 5 seconds, Aahana. Imagine Kiyan wrapping his arms around you tightly and whispering: <em>"Everything is going to be okay, I am right here with you."</em></p>
+      <span class="bn-highlight">"চোখ বন্ধ করে অনুভব করো, আমি ঠিক তোমার পাশেই আছি আহানা। এখনই আমাকে একটা কল বা মেসেজ করো, আমি অপেক্ষা করছি! ❤️"</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p style="font-size:1.3rem;">Kiyan <span class="ios-emoji">❤️</span> Aahana • Forever & Always</p>
+    <p style="color:#fff; font-weight:400; margin-top:6px;">"দূরত্ব যতই বাড়ুক, আমার ভালোবাসা শুধু তোমার জন্যই আরও গভীর হবে।"</p>
+  </div>
+
+</div>
+<!-- ========================================================
+     PART 3: SECRET PASSWORD VAULT (PASTE AT THE VERY BOTTOM)
+     ======================================================== -->
+
+<div class="wrapper" style="margin-top: -10px;">
+
+  <div class="card" style="text-align: center; border: 2px solid #ffd700; background: rgba(25, 10, 45, 0.72);">
+    <div id="lockIcon" style="font-size: 3.2rem; margin-bottom: 8px;" class="ios-emoji">🔒</div>
+    <h2 class="sec-title" style="border: none; margin-bottom: 6px;">Kiyan's Secret Vault For Aahana</h2>
+    <p>This secret chamber holds Kiyan's deepest feelings that are locked away from the rest of the world.</p>
+    <p class="bn-highlight" style="margin-bottom: 16px;">"এই গোপন চিঠিটা শুধুমাত্র আমার প্রিয় আহানার জন্য — পাসওয়ার্ড দিয়ে খুলে দেখো জান।"</p>
+
+    <div id="lockForm">
+      <input type="text" id="secretPassInput" placeholder="Enter Secret Password..." style="padding: 13px 18px; border-radius: 30px; border: 2px solid #ffd700; background: rgba(255,255,255,0.15); color: #fff; font-size: 1rem; text-align: center; width: 85%; max-width: 320px; outline: none; margin-bottom: 12px;">
+      <br>
+      <button type="button" class="action-btn" onclick="unlockSecretVault()">Unlock My Heart <span class="ios-emoji">🔑❤️</span></button>
+      <p id="passError" style="color: #ff8fa3; font-weight: 700; margin-top: 10px;"></p>
+    </div>
+
+    <!-- HIDDEN SECRET CONTENT (OPENS ON PASSWORD: Mila Babu) -->
+    <div id="unlockedContent" style="display: none; text-align: left; margin-top: 20px; padding: 22px; background: rgba(255, 8, 68, 0.22); border: 2px solid #ffd700; border-radius: 20px;">
+      <h3 style="color: #ffd700; text-align: center; font-size: 1.4rem; margin-bottom: 12px;">
+        <span class="ios-emoji">🔓✨</span> Vault Unlocked For My "Mila Babu"! <span class="ios-emoji">💖</span>
+      </h3>
+
+      <p><strong>My Dearest Aahana (My Mila Babu),</strong></p>
+      <p>If you are reading this, it means you unlocked the deepest part of my heart. People use passwords to protect money or secrets, but I used our special name because <strong>you are my greatest treasure</strong>.</p>
+      
+      <p>No matter how many miles separate us today, I want you to know one truth: my future starts and ends with you. Every time I close my eyes, I picture the day when we won't need video calls or text messages anymore—when I can wake up next to you, hold your hand, and call you mine in front of the whole world.</p>
+
+      <div class="shayari-box" style="margin: 16px 0;">
+        <p>"You are not just my girlfriend, Aahana; you are my home, my peace, and my forever soulmate."</p>
+        <span class="bn-highlight">"তুমি আমার জীবনের সবচেয়ে দামি উপহার, আমার মিলা বাবু। দূরত্ব যতই হোক, কিয়ান শুধু তোমারই ছিল, তোমারই আছে, আর সারাজীবন তোমারই থাকবে। আমি তোমায় পাগলের মতো ভালোবাসি আহানা! ❤️💍"</span>
+      </div>
+
+      <p style="text-align: center; font-weight: 700; color: #ffe066; margin-top: 14px;">
+        Forever & Eternally Yours,<br>Kiyan <span class="ios-emoji">👦🏻❤️👧🏻</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p style="font-size: 1.2rem;">Protected With Love • Kiyan <span class="ios-emoji">❤️</span> Aahana</p>
+  </div>
+
+</div>
+
+<script>
+  function unlockSecretVault() {
+    var input = document.getElementById('secretPassInput').value.trim().toLowerCase();
+    var errorMsg = document.getElementById('passError');
+    if (input === 'mila babu' || input === 'milababu') {
+      document.getElementById('lockForm').style.display = 'none';
+      document.getElementById('unlockedContent').style.display = 'block';
+      document.getElementById('lockIcon').innerText = '🔓💖';
+      if (typeof playMelody === 'function') { playMelody(); }
+    } else {
+      errorMsg.innerText = 'Wrong Password! Hint: Pyar se kya bulate hain? (Mila Babu) 🥺';
+    }
+  }
+                                                                              </script>
